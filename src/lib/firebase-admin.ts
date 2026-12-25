@@ -14,7 +14,7 @@ let initError: string | null = null;
  * - Literal "\n" strings (escaped newlines from JSON)
  * - Actual newlines (already correct)
  * - Whitespace/quotes wrapping from shell or Vercel UI
- * - Missing "-----BEGIN PRIVATE KEY-----" header
+ * - Missing PEM header
  */
 export function sanitizePrivateKey(raw: string): string {
   let key = raw.trim();
@@ -67,7 +67,7 @@ export function getFirebaseAdmin(): App | null {
 
   // Basic validation — a real Firebase private key starts with this header
   if (!privateKey.includes("-----BEGIN PRIVATE KEY-----")) {
-    initError = `FIREBASE_PRIVATE_KEY is not a valid PEM key (missing header). Length: ${privateKey.length}, first 30 chars: ${privateKey.slice(0, 30)}...`;
+    initError = `FIREBASE_PRIVATE_KEY is not a valid PEM key (missing header). Length: ${privateKey.length}`;
     console.error(`[Firebase] ${initError}`);
     return null;
   }
