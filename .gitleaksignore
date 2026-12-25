@@ -1,0 +1,21 @@
+# False positives reviewed 2026-12-25.
+# Historical dummy PEM fragments in sanitizePrivateKey tests. They were test
+# fixtures, not real keys; current tests use explicit TEST KEY placeholders.
+# These entries are commit-scoped so they cannot hide future leaks in the file.
+3b2da7ead1a57821852f58175595766805f83c6e:src/lib/__tests__/firebase-admin.test.ts:private-key:8
+3b2da7ead1a57821852f58175595766805f83c6e:src/lib/__tests__/firebase-admin.test.ts:private-key:22
+3b2da7ead1a57821852f58175595766805f83c6e:src/lib/__tests__/firebase-admin.test.ts:private-key:36
+3b2da7ead1a57821852f58175595766805f83c6e:src/lib/__tests__/firebase-admin.test.ts:private-key:48
+3b2da7ead1a57821852f58175595766805f83c6e:src/lib/__tests__/firebase-admin.test.ts:private-key:62
+3b2da7ead1a57821852f58175595766805f83c6e:src/lib/__tests__/firebase-admin.test.ts:generic-api-key:4
+b5149c0515fa149ea9d31a911afbb2786ff1e3f2:src/lib/__tests__/firebase-admin.test.ts:private-key:8
+b5149c0515fa149ea9d31a911afbb2786ff1e3f2:src/lib/__tests__/firebase-admin.test.ts:private-key:22
+b5149c0515fa149ea9d31a911afbb2786ff1e3f2:src/lib/__tests__/firebase-admin.test.ts:private-key:36
+b5149c0515fa149ea9d31a911afbb2786ff1e3f2:src/lib/__tests__/firebase-admin.test.ts:private-key:48
+b5149c0515fa149ea9d31a911afbb2786ff1e3f2:src/lib/__tests__/firebase-admin.test.ts:private-key:62
+b5149c0515fa149ea9d31a911afbb2786ff1e3f2:src/lib/__tests__/firebase-admin.test.ts:generic-api-key:4
+
+# TOKEN_ALPHABET is the public character alphabet used to generate magic-link
+# tokens, not a stored credential. Line 27 is the current stable location.
+660aaef6f0798196e420069305ae2f47c0672bc0:src/lib/magic-link.ts:generic-api-key:26
+src/lib/magic-link.ts:generic-api-key:27
